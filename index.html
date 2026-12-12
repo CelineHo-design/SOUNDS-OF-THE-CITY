@@ -63,10 +63,11 @@
           <div class="leaf-image-wrap">
             <img
               class="leaf-image"
-              src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
-              alt="Sunlight filtering through a dense canopy of forest leaves"
+              src="leaves.jpg"
+              alt="Autumn leaves covering the forest floor"
               loading="lazy"
             >
+            <img class="leaf-image leaf-image-overlay" src="leaves.jpg" alt="" aria-hidden="true" loading="lazy">
             <span class="image-stamp">A PLACE<br>TO LISTEN</span>
             <span class="image-caption">A SMALL ARCHIVE OF THE EVERYDAY</span>
           </div>
@@ -78,39 +79,63 @@
           </div>
         </div>
 
-        <div class="track-list" aria-label="Five song placeholders">
+        <div class="track-list" aria-label="Five recordings">
           <article class="track-row">
             <span class="track-number">01</span>
-            <span class="track-wave wave-a" aria-hidden="true"></span>
-            <h3>Where the Sidewalk Ends</h3>
+            <img class="track-image" src="sunpath.jpg" alt="A sunlit path winding through autumn trees" loading="lazy">
+            <div class="track-main">
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for Where the Sidewalk Ends">Where the Sidewalk Ends</button></h3>
+              <button class="track-play" type="button" aria-controls="track-one-audio" aria-pressed="false" aria-label="Play Where the Sidewalk Ends">
+                <span class="track-play-icon" aria-hidden="true">▶</span>
+                <span class="track-play-label">PLAY SAMPLE</span>
+              </button>
+              <audio id="track-one-audio" class="track-audio" preload="metadata" hidden>
+                <source src="Concrete_Dreams_Wacky_Rework.wav" type="audio/wav">
+              </audio>
+            </div>
             <span class="track-source">WALKING / 01</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">02</span>
-            <span class="track-wave wave-b" aria-hidden="true"></span>
-            <h3>Rain in the Greenhouse</h3>
+            <img class="track-image" src="water.jpg" alt="Leaves floating on reflective water" loading="lazy">
+            <div class="track-main">
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for Rain in the Greenhouse">Rain in the Greenhouse</button></h3>
+              <button class="track-play" type="button" aria-controls="track-two-audio" aria-pressed="false" aria-label="Play Rain in the Greenhouse">
+                <span class="track-play-icon" aria-hidden="true">▶</span>
+                <span class="track-play-label">PLAY SAMPLE</span>
+              </button>
+              <audio id="track-two-audio" class="track-audio" preload="metadata" hidden>
+                <source src="Leafy_City_Swing_Integrated_Soft.wav" type="audio/wav">
+              </audio>
+            </div>
             <span class="track-source">RAIN / 02</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">03</span>
-            <span class="track-wave wave-c" aria-hidden="true"></span>
-            <h3>City, in Soft Focus</h3>
+            <img class="track-image" src="suntreeshand.jpg" alt="Sunlight shining through trees" loading="lazy">
+            <div class="track-main">
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for City, in Soft Focus">City, in Soft Focus</button></h3>
+            </div>
             <span class="track-source">CITY / 03</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">04</span>
-            <span class="track-wave wave-d" aria-hidden="true"></span>
-            <h3>Leaves Remember Everything</h3>
+            <img class="track-image" src="leaves.jpg" alt="A close view of fallen autumn leaves" loading="lazy">
+            <div class="track-main">
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for Leaves Remember Everything">Leaves Remember Everything</button></h3>
+            </div>
             <span class="track-source">LEAVES / 04</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">05</span>
-            <span class="track-wave wave-e" aria-hidden="true"></span>
-            <h3>After the Last Train</h3>
+            <img class="track-image" src="flowers.jpg" alt="Pink, yellow, and white flowers in bloom" loading="lazy">
+            <div class="track-main">
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for After the Last Train">After the Last Train</button></h3>
+            </div>
             <span class="track-source">NIGHT / 05</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>

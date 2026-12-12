@@ -17,6 +17,109 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
+const featureImage = document.querySelector(".leaf-image");
+const featureImageOverlay = document.querySelector(".leaf-image-overlay");
+const trackRows = document.querySelectorAll(".track-row");
+let activeFeatureImage = featureImage;
+let inactiveFeatureImage = featureImageOverlay;
+let isImageTransitioning = false;
+let queuedTrackImage = null;
+
+if (featureImage && featureImageOverlay) {
+  featureImage.classList.add("is-active");
+}
+
+const showTrackImage = (trackImage) => {
+  if (isImageTransitioning) {
+    queuedTrackImage = trackImage;
+    return;
+  }
+
+  if (trackImage.src === activeFeatureImage.src) return;
+
+  inactiveFeatureImage.src = trackImage.src;
+  inactiveFeatureImage.alt = trackImage.alt;
+  inactiveFeatureImage.removeAttribute("aria-hidden");
+  activeFeatureImage.alt = "";
+  activeFeatureImage.setAttribute("aria-hidden", "true");
+
+  const incomingImage = inactiveFeatureImage;
+  isImageTransitioning = true;
+  inactiveFeatureImage.classList.add("is-active");
+  activeFeatureImage.classList.remove("is-active");
+  [activeFeatureImage, inactiveFeatureImage] = [inactiveFeatureImage, activeFeatureImage];
+
+  const onTransitionEnd = (event) => {
+    if (event.propertyName !== "opacity") return;
+
+    incomingImage.removeEventListener("transitionend", onTransitionEnd);
+    isImageTransitioning = false;
+
+    if (queuedTrackImage) {
+      const nextTrackImage = queuedTrackImage;
+      queuedTrackImage = null;
+      showTrackImage(nextTrackImage);
+    }
+  };
+
+  incomingImage.addEventListener("transitionend", onTransitionEnd);
+};
+
+trackRows.forEach((row) => {
+  const trackImage = row.querySelector(".track-image");
+  const playButton = row.querySelector(".track-play");
+  const audio = row.querySelector(".track-audio");
+
+  const selectTrack = () => {
+    showTrackImage(trackImage);
+    trackRows.forEach((track) => {
+      const isSelected = track === row;
+      track.classList.toggle("is-selected", isSelected);
+      track.querySelector(".track-select").setAttribute("aria-pressed", String(isSelected));
+    });
+  };
+
+  row.addEventListener("click", selectTrack);
+
+  if (playButton && audio) {
+    const playIcon = playButton.querySelector(".track-play-icon");
+    const playLabel = playButton.querySelector(".track-play-label");
+    const trackTitle = row.querySelector(".track-select").textContent.trim();
+
+    const updatePlayButton = () => {
+      const isPlaying = !audio.paused && !audio.ended;
+      playButton.setAttribute("aria-pressed", String(isPlaying));
+      playButton.setAttribute(
+        "aria-label",
+        `${audio.ended ? "Replay" : isPlaying ? "Pause" : "Play"} ${trackTitle}`
+      );
+      playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+      playLabel.textContent = audio.ended ? "REPLAY" : isPlaying ? "PAUSE" : "PLAY SAMPLE";
+    };
+
+    playButton.addEventListener("click", async (event) => {
+      event.stopPropagation();
+
+      if (!audio.paused && !audio.ended) {
+        audio.pause();
+        return;
+      }
+
+      if (audio.ended) audio.currentTime = 0;
+
+      try {
+        await audio.play();
+      } catch (error) {
+        console.error(`Unable to play the ${trackTitle} sample.`, error);
+      }
+    });
+
+    audio.addEventListener("play", updatePlayButton);
+    audio.addEventListener("pause", updatePlayButton);
+    audio.addEventListener("ended", updatePlayButton);
+  }
+});
+
 document.querySelectorAll("[data-sound-field]").forEach((soundField) => {
   if (!window.p5) {
     console.error("p5.js failed to load; this hero's interactive sound field is unavailable.");
