@@ -213,6 +213,8 @@ a {
   color: var(--pink);
   font-size: .65rem;
   letter-spacing: .19em;
+  line-height: 1.2;
+  white-space: nowrap;
   text-transform: uppercase;
 }
 
@@ -481,7 +483,7 @@ a {
 
 .track-row {
   display: grid;
-  grid-template-columns: 3.2rem 4.2rem minmax(0, 1fr) 9rem 1.25rem;
+  grid-template-columns: 3.2rem 4.2rem minmax(0, 1fr) 9rem;
   gap: 1rem;
   align-items: center;
   min-height: 6.5rem;
@@ -679,20 +681,8 @@ a {
 }
 
 .track-row:hover h3,
-.track-row:hover .track-arrow,
-.track-row.is-selected h3,
-.track-row.is-selected .track-arrow {
+.track-row.is-selected h3 {
   color: var(--pink);
-}
-
-.track-arrow {
-  color: rgba(230, 232, 217, .52);
-  font-size: 1rem;
-  transition: color .25s ease, transform .25s ease;
-}
-
-.track-row:hover .track-arrow {
-  transform: translate(2px, -2px);
 }
 
 .track-note {
@@ -969,9 +959,10 @@ a {
   }
 
   .hero-copy {
-    top: 35%;
+    top: clamp(9.5rem, 22%, 12rem);
     left: 7vw;
     width: 90%;
+    transform: none;
   }
 
   .hero h1 {
@@ -1022,7 +1013,7 @@ a {
   }
 
   .track-row {
-    grid-template-columns: 2rem 2.7rem minmax(0, 1fr) 1rem;
+    grid-template-columns: 2rem 2.7rem minmax(0, 1fr);
     gap: .55rem;
     min-height: 5.7rem;
   }
