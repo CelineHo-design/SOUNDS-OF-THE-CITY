@@ -9,6 +9,7 @@ if (glow && window.matchMedia("(pointer: fine)").matches) {
 
 const featureImage = document.querySelector(".leaf-image");
 const featureImageOverlay = document.querySelector(".leaf-image-overlay");
+const imageCaption = document.querySelector(".image-caption");
 const trackRows = document.querySelectorAll(".track-row");
 let activeFeatureImage = featureImage;
 let inactiveFeatureImage = featureImageOverlay;
@@ -24,6 +25,13 @@ const formatAudioTime = (seconds) => {
   const minutes = Math.floor(totalSeconds / 60);
   const remainingSeconds = totalSeconds % 60;
   return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+};
+
+const showTrackTitle = (row) => {
+  if (!imageCaption) return;
+
+  const trackTitle = row.querySelector(".track-select")?.textContent.trim();
+  if (trackTitle) imageCaption.textContent = trackTitle;
 };
 
 const showTrackImage = (trackImage) => {
@@ -155,6 +163,7 @@ const selectTrackByAudio = (audio) => {
   const row = audio.closest(".track-row");
   if (!row) return;
 
+  showTrackTitle(row);
   trackRows.forEach((track) => {
     const isSelected = track === row;
     track.classList.toggle("is-selected", isSelected);

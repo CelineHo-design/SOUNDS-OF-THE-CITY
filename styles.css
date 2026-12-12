@@ -413,27 +413,9 @@ a {
   content: "";
 }
 
-.image-stamp,
 .image-caption {
   position: absolute;
   z-index: 1;
-}
-
-.image-stamp {
-  top: 1.2rem;
-  left: 1.2rem;
-  display: grid;
-  width: 4.3rem;
-  height: 4.3rem;
-  border: 1px solid rgba(236, 139, 176, .8);
-  border-radius: 50%;
-  color: var(--pink);
-  font-size: .55rem;
-  letter-spacing: .12em;
-  line-height: 1.35;
-  text-align: center;
-  place-items: center;
-  transform: rotate(-12deg);
 }
 
 .image-caption {
@@ -441,6 +423,7 @@ a {
   left: 1.4rem;
   font-size: .56rem;
   letter-spacing: .16em;
+  text-transform: uppercase;
   transform: rotate(-1.5deg);
 }
 
