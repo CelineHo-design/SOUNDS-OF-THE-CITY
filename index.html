@@ -26,7 +26,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="home-main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-meta">
           <span>FIELD NOTES&nbsp; / &nbsp;001—005</span>
@@ -89,11 +89,15 @@
                 <span class="track-play-icon" aria-hidden="true">▶</span>
                 <span class="track-play-label">PLAY SAMPLE</span>
               </button>
-              <audio id="track-one-audio" class="track-audio" preload="metadata" hidden>
+              <audio id="track-one-audio" class="track-audio" preload="auto" autoplay muted playsinline hidden>
                 <source src="Concrete_Dreams_Wacky_Rework.wav" type="audio/wav">
               </audio>
+              <div class="track-timeline">
+                <input class="track-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in Where the Sidewalk Ends" disabled>
+                <span class="track-time"><span class="track-current">0:00</span> / <span class="track-duration">--:--</span></span>
+              </div>
             </div>
-            <span class="track-source">WALKING / 01</span>
+            <span class="track-source">01</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
@@ -108,35 +112,72 @@
               <audio id="track-two-audio" class="track-audio" preload="metadata" hidden>
                 <source src="Leafy_City_Swing_Integrated_Soft.wav" type="audio/wav">
               </audio>
+              <div class="track-timeline">
+                <input class="track-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in Rain in the Greenhouse" disabled>
+                <span class="track-time"><span class="track-current">0:00</span> / <span class="track-duration">--:--</span></span>
+              </div>
             </div>
-            <span class="track-source">RAIN / 02</span>
+            <span class="track-source">02</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">03</span>
-            <img class="track-image" src="suntreeshand.jpg" alt="Sunlight shining through trees" loading="lazy">
+            <img class="track-image" src="flowers.jpg" alt="Pink, yellow, and white flowers in bloom" loading="lazy">
             <div class="track-main">
-              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for City, in Soft Focus">City, in Soft Focus</button></h3>
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for Nocturnal City">Nocturnal City</button></h3>
+              <button class="track-play" type="button" aria-controls="track-three-audio" aria-pressed="false" aria-label="Play Nocturnal City">
+                <span class="track-play-icon" aria-hidden="true">▶</span>
+                <span class="track-play-label">PLAY SAMPLE</span>
+              </button>
+              <audio id="track-three-audio" class="track-audio" preload="metadata" hidden>
+                <source src="City_Rain_Pulse_Nocturnal.wav" type="audio/wav">
+              </audio>
+              <div class="track-timeline">
+                <input class="track-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in Nocturnal City" disabled>
+                <span class="track-time"><span class="track-current">0:00</span> / <span class="track-duration">--:--</span></span>
+              </div>
             </div>
-            <span class="track-source">CITY / 03</span>
+            <span class="track-source">03</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">04</span>
-            <img class="track-image" src="leaves.jpg" alt="A close view of fallen autumn leaves" loading="lazy">
+            <img class="track-image" src="suntreeshand.jpg" alt="Sunlight shining through trees" loading="lazy">
             <div class="track-main">
-              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for Leaves Remember Everything">Leaves Remember Everything</button></h3>
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for After the Last Train">After the Last Train</button></h3>
+              <button class="track-play" type="button" aria-controls="track-four-audio" aria-pressed="false" aria-label="Play After the Last Train">
+                <span class="track-play-icon" aria-hidden="true">▶</span>
+                <span class="track-play-label">PLAY SAMPLE</span>
+              </button>
+              <audio id="track-four-audio" class="track-audio" preload="metadata" hidden>
+                <source src="One_More_Block_Woo_Forward.wav" type="audio/wav">
+              </audio>
+              <div class="track-timeline">
+                <input class="track-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in After the Last Train" disabled>
+                <span class="track-time"><span class="track-current">0:00</span> / <span class="track-duration">--:--</span></span>
+              </div>
             </div>
-            <span class="track-source">LEAVES / 04</span>
+            <span class="track-source">04</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="track-row">
             <span class="track-number">05</span>
-            <img class="track-image" src="flowers.jpg" alt="Pink, yellow, and white flowers in bloom" loading="lazy">
+            <img class="track-image" src="leaves.jpg" alt="A close view of fallen autumn leaves" loading="lazy">
             <div class="track-main">
-              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for After the Last Train">After the Last Train</button></h3>
+              <h3><button class="track-select" type="button" aria-pressed="false" aria-label="Show image for City Afterimage">City Afterimage</button></h3>
+              <button class="track-play" type="button" aria-controls="track-five-audio" aria-pressed="false" aria-label="Play City Afterimage">
+                <span class="track-play-icon" aria-hidden="true">▶</span>
+                <span class="track-play-label">PLAY SAMPLE</span>
+              </button>
+              <audio id="track-five-audio" class="track-audio" preload="metadata" hidden>
+                <source src="NYC_Afterimage_Softer_Mix.wav" type="audio/wav">
+              </audio>
+              <div class="track-timeline">
+                <input class="track-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in City Afterimage" disabled>
+                <span class="track-time"><span class="track-current">0:00</span> / <span class="track-duration">--:--</span></span>
+              </div>
             </div>
-            <span class="track-source">NIGHT / 05</span>
+            <span class="track-source">05</span>
             <span class="track-arrow" aria-hidden="true">↗</span>
           </article>
         </div>
